@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Fiszki hiszpański – quiz (100 słów)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+h1 { text-align: center; }
+.card { font-size: 28px; margin: 30px 0; text-align: center; }
+input { width: 100%; padding: 12px; font-size: 18px; }
+button { padding: 12px 16px; font-size: 16px; margin-top: 10px; width: 100%; }
+.feedback { margin-top: 10px; font-weight: bold; text-align: center; }
+.progress { margin-top: 15px; text-align: center; color: gray; }
+</style>
+</head>
+<body>
+
+<h1>Quiz – fiszki hiszpański (100 słów)</h1>
+<div class="card" id="word"></div>
+
+<input id="answer" placeholder="Wpisz tłumaczenie po polsku..." autocomplete="off">
+<button onclick="checkAnswer()">Sprawdź</button>
+
+<div class="feedback" id="feedback"></div>
+<div class="progress" id="progress"></div>
+
+<script>
+const words = [
+"acabar","afeitarse","amar","andar","apagar","aparcar","arreglar","bailar",
+"bajar","bañarse","borrar","buscar","cambiar","caminar","cantar","cenar",
+"cepillarse","cocinar","comprar","cortar","cuidar","dejar","desayunar",
+"descansar","desear","dibujar","ducharse","ensuciar","escuchar","esperar",
+"estudiar","fumar","ganar","gastar","hablar","lavar","levantarse","limpiar",
+"llamarse","llegar","llevar","llorar","maquillarse","mirar","nadar",
+"observar","olvidar","pagar","peinarse","pintar","preguntar","preparar",
+"quedarse","quitarse","regresar","terminar","tocar","tomar","trabajar",
+"usar","viajar","visitar",
+"aprender","beber","comer","comprender","correr","coser","creer","deber",
+"depender","esconder","leer","meter","prometer","responder","romper",
+"sorprender","suspender","toser","vender",
+"abrir","aburrirse","confundirse","cubrir","decidir","describir","descubrir",
+"discutir","dividir","escribir","imprimir","partir","permitir","prohibir",
+"recibir","subir","sufrir","unir","vivir"
+];
+
+let deck = shuffle([...words]);
+let index = 0;
+
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function showWord() {
+    document.getElementById("word").textContent = deck[index];
+    document.getElementById("answer").value = "";
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("progress").textContent =
+        "Słowo " + (index + 1) + " z " + deck.length;
+    document.getElementById("answer").focus();
+}
+
+function checkAnswer() {
+    document.getElementById("feedback").textContent =
+        "OK — przechodzimy dalej.";
+    setTimeout(nextWord, 500);
+}
+
+function nextWord() {
+    index++;
+    if (index >= deck.length) {
+        deck = shuffle([...words]);
+        index = 0;
+        alert("Koniec rundy — słowa zostały przemieszane!");
+    }
+    showWord();
+}
+
+document.getElementById("answer")
+    .addEventListener("keydown", function(e) {
+        if (e.key === "Enter") checkAnswer();
+    });
+
+showWord();
+</script>
+
+</body>
+</html>
